@@ -1,0 +1,25 @@
+[package]
+name = "oxipod-overlay"
+version = "0.1.0"
+edition = "2024"
+description = "Dormant Quick Access daemon and on-demand gpui overlay drawer for Oxipod."
+license = "GPL-3.0-only"
+repository = "https://github.com/Oxipod/oxipod-overlay"
+readme = "README.md"
+keywords = ["oxipod", "gpui", "overlay", "gaming", "linux"]
+categories = ["gui", "os::linux-apis"]
+
+[dependencies]
+gpui = { version = "0.2.2", default-features = false, features = ["x11", "font-kit"] }
+libc = "0.2"
+oxipod-core = { path = "../oxipod-core" }
+oxipod-sys = { path = "../oxipod-sys" }
+thiserror = "2"
+tracing = "0.1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
